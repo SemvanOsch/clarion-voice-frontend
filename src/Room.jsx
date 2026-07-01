@@ -454,6 +454,19 @@ export function Room({ session, onLeave }) {
     // Clear any pending focus timer on unmount.
     useEffect(() => () => clearFocusTimer(), [clearFocusTimer]);
 
+    // Press "t" to exit focus mode (ignored while typing in an input/textarea).
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (e.key !== "t" && e.key !== "T") return;
+            const el = e.target;
+            const tag = el?.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA" || el?.isContentEditable) return;
+            if (focusRef.current) endFocus(true);
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [endFocus]);
+
     useEffect(() => {
         if (showTranscript) {
             transcriptEndRef.current?.scrollIntoView({ behavior: "smooth" });
