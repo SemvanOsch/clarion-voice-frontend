@@ -153,10 +153,14 @@ export function Lobby({ onJoin }) {
               </>
             )}
           </button>
+
+          <p className="consent-note">
+            By joining you accept that your voice will be transscribed
+          </p>
         </form>
 
         <p className="lobby-footer">
-          Audio is prioritized in real time — no setup needed.
+          Audio is prioritized in real time - no setup needed.
         </p>
       </div>
     </div>

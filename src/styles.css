@@ -320,6 +320,13 @@ button {
     line-height: 1.6;
 }
 
+.consent-note {
+    font-size: var(--text-xs);
+    color: var(--c-text-muted);
+    text-align: center;
+    line-height: 1.5;
+}
+
 
 /* ============================================================
    Room
